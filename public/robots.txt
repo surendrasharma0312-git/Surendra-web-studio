@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /proposal/
+
+Sitemap: https://surendra-web.ai.studio/sitemap.xml

@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Project Inquiry",
+      "description": "Client project inquiry submitted through the Start a Project form.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "projectType": {
+          "type": "string",
+          "enum": [
+            "Business Website",
+            "Portfolio Website",
+            "Landing Page",
+            "Web Application",
+            "AI-Powered Digital Solution",
+            "Other"
+          ]
+        },
+        "projectDescription": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "requiredFeatures": { "type": "string", "maxLength": 1500 },
+        "estimatedBudget": { "type": "string", "maxLength": 120 },
+        "expectedTimeline": { "type": "string", "maxLength": 120 },
+        "additionalNotes": { "type": "string", "maxLength": 1500 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Inquiry Received",
+            "Discussion",
+            "Proposal Sent",
+            "Approved",
+            "In Progress",
+            "Completed",
+            "Cancelled"
+          ]
+        },
+        "adminNotes": { "type": "string", "maxLength": 3000 },
+        "archived": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "submissionFingerprint": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "projectType",
+        "projectDescription",
+        "status",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Consultation": {
+      "title": "Consultation Request",
+      "description": "Request-based consultation booking in IST requiring admin approval.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "projectType": {
+          "type": "string",
+          "enum": [
+            "Business Website",
+            "Portfolio Website",
+            "Landing Page",
+            "Web Application",
+            "AI-Powered Digital Solution",
+            "Other"
+          ]
+        },
+        "preferredDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "preferredTimeSlot": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "timezone": { "type": "string", "enum": ["IST"] },
+        "projectRequirements": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "additionalNotes": { "type": "string", "maxLength": 1500 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Review",
+            "Confirmed",
+            "Reschedule Proposed",
+            "Rejected",
+            "Completed"
+          ]
+        },
+        "suggestedDate": { "type": "string", "maxLength": 10 },
+        "suggestedTimeSlot": { "type": "string", "maxLength": 40 },
+        "confirmedSlotKey": { "type": "string", "maxLength": 64 },
+        "adminNotes": { "type": "string", "maxLength": 3000 },
+        "submissionFingerprint": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "projectType",
+        "preferredDate",
+        "preferredTimeSlot",
+        "timezone",
+        "projectRequirements",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConfirmedSlot": {
+      "title": "Confirmed Consultation Slot",
+      "description": "Non-PII lock document preventing overlapping confirmed IST appointments.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "timeSlot": { "type": "string", "maxLength": 40 },
+        "consultationId": { "type": "string", "maxLength": 128 },
+        "booked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "timeSlot", "consultationId", "booked", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Direct contact inquiry submitted from the Contact page.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["New", "Replied", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Portfolio Project",
+      "description": "Portfolio project entry managed by the studio administrator.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "shortDescription": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "detailedOverview": { "type": "string", "maxLength": 3000 },
+        "challenge": { "type": "string", "maxLength": 2000 },
+        "solution": { "type": "string", "maxLength": 2000 },
+        "deliverables": { "type": "array", "description": "Up to 10 deliverables" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "liveUrlVerified": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "title",
+        "category",
+        "shortDescription",
+        "published",
+        "featured",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Proposal": {
+      "title": "Custom Quotation Proposal",
+      "description": "Transparent custom project proposal prepared by admin for client review.",
+      "type": "object",
+      "properties": {
+        "inquiryId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "projectTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "scopeOfWork": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "deliverables": { "type": "array", "description": "Up to 20 deliverables" },
+        "features": { "type": "array", "description": "Up to 20 features" },
+        "timeline": { "type": "string", "maxLength": 200 },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "developmentCost": { "type": "number" },
+        "designCost": { "type": "number" },
+        "domainHostingNote": { "type": "string", "maxLength": 1000 },
+        "thirdPartyApiNote": { "type": "string", "maxLength": 1000 },
+        "revisionTerms": { "type": "string", "maxLength": 1000 },
+        "paymentTerms": { "type": "string", "maxLength": 1000 },
+        "validUntil": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Draft", "Sent", "Accepted", "Declined", "Expired"] },
+        "published": { "type": "boolean" },
+        "clientResponseNote": { "type": "string", "maxLength": 1500 },
+        "respondedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "projectTitle",
+        "scopeOfWork",
+        "timeline",
+        "currency",
+        "developmentCost",
+        "designCost",
+        "validUntil",
+        "status",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectTracker": {
+      "title": "Client Project Tracker",
+      "description": "Authorized project progress record accessible only to the assigned client email or admin.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^[A-Z0-9-]+$", "maxLength": 40 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "projectTitle": { "type": "string", "maxLength": 180 },
+        "projectType": { "type": "string", "maxLength": 100 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Inquiry Received",
+            "Discussion",
+            "Proposal Sent",
+            "Approved",
+            "In Progress",
+            "Completed",
+            "Cancelled"
+          ]
+        },
+        "currentStageNote": { "type": "string", "maxLength": 1500 },
+        "proposalId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "trackingCode",
+        "clientName",
+        "clientEmail",
+        "projectTitle",
+        "projectType",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteContent": {
+      "title": "Studio Site Content & Settings",
+      "description": "Centrally editable studio copy, contact details, social links, and settings.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroSubheadline": { "type": "string", "maxLength": 500 },
+        "aboutHeading": { "type": "string", "maxLength": 160 },
+        "aboutParagraph1": { "type": "string", "maxLength": 1000 },
+        "aboutParagraph2": { "type": "string", "maxLength": 1000 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "whatsappEnabled": { "type": "boolean" },
+        "socialGithub": { "type": "string", "maxLength": 300 },
+        "socialLinkedin": { "type": "string", "maxLength": 300 },
+        "socialInstagram": { "type": "string", "maxLength": 300 },
+        "socialX": { "type": "string", "maxLength": 300 },
+        "canonicalDomainConfigured": { "type": "boolean" },
+        "notificationEmail": { "type": "string", "maxLength": 160 },
+        "phoneAlertEnabled": { "type": "boolean" },
+        "phoneAlertTopic": { "type": "string", "pattern": "^[a-zA-Z0-9_-]*$", "maxLength": 80 },
+        "defaultLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "defaultTheme": { "type": "string", "enum": ["dark", "light", "system"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactEmail", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Publicly creatable project inquiries; readable and manageable only by the authorized administrator."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Publicly creatable Pending Review IST consultation requests; approval and management restricted to admin."
+    },
+    "/confirmedSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/ConfirmedSlot" },
+      "description": "Non-PII IST slot locks created atomically when admin confirms a consultation."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Direct contact form submissions; admin-only read and management."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Published portfolio projects readable publicly; full CRUD restricted to admin."
+    },
+    "/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/Proposal" },
+      "description": "Custom proposals created by admin; individual published proposals accessible via private token URL and actionable once by client."
+    },
+    "/projectTrackers/{trackerId}": {
+      "schema": { "$ref": "#/entities/ProjectTracker" },
+      "description": "Client project status trackers readable strictly by the verified matching client email or admin."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public studio content and contact settings editable only by admin."
+    }
+  }
+}
